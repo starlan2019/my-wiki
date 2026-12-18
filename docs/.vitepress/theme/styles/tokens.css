@@ -1,0 +1,23 @@
+:root {
+  color-scheme: dark;
+
+  /* 六个语义色：画布、面板、主文字、辅助文字、边线、强调 */
+  --color-canvas: #0c1015;
+  --color-surface: #151b23;
+  --color-ink: #e8edf2;
+  --color-muted: #8a97a7;
+  --color-line: #2a3542;
+  --color-accent: #75baff;
+
+  /* 圆角三档：容器、控件、标签 */
+  --radius-container: 24px;
+  --radius-control: 8px;
+  --radius-tag: 2px;
+
+  /* 思源宋体负责标题的档案感，思源黑体负责正文与界面文字 */
+  --font-display: 'Noto Serif SC Variable', 'Noto Serif SC', serif;
+  --font-body: 'Noto Sans SC Variable', 'Noto Sans SC', sans-serif;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 200ms;
+}

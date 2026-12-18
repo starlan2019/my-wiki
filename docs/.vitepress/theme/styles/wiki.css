@@ -1,0 +1,265 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-canvas);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html:root {
+  --vp-c-bg: var(--color-canvas);
+  --vp-c-bg-alt: var(--color-canvas);
+  --vp-c-bg-elv: var(--color-surface);
+  --vp-c-bg-soft: var(--color-surface);
+  --vp-c-text-1: var(--color-ink);
+  --vp-c-text-2: var(--color-muted);
+  --vp-c-text-3: var(--color-muted);
+  --vp-c-divider: var(--color-line);
+  --vp-c-border: var(--color-line);
+  --vp-c-gutter: var(--color-line);
+  --vp-c-brand-1: var(--color-accent);
+  --vp-c-brand-2: var(--color-accent);
+  --vp-c-brand-3: var(--color-accent);
+  --vp-c-brand-soft: color-mix(in srgb, var(--color-accent) 12%, var(--color-canvas));
+  --vp-c-default-1: var(--color-ink);
+  --vp-c-default-2: var(--color-muted);
+  --vp-c-default-3: var(--color-surface);
+  --vp-c-default-soft: var(--color-surface);
+  --vp-font-family-base: var(--font-body);
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: var(--color-canvas);
+  --vp-sidebar-bg-color: var(--color-canvas);
+  --vp-local-nav-bg-color: var(--color-canvas);
+  --vp-code-block-bg: var(--color-surface);
+  --vp-code-color: var(--color-ink);
+  --vp-code-bg: var(--color-surface);
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 8px;
+}
+
+.VPNav {
+  background: var(--color-canvas);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.VPNavBarTitle .title {
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color var(--duration) var(--ease);
+}
+
+.VPNavBarTitle .title:hover,
+.VPNavBarTitle .title:focus-visible {
+  color: var(--color-accent);
+}
+
+.VPNavBarHamburger:hover .top,
+.VPNavBarHamburger:hover .middle,
+.VPNavBarHamburger:hover .bottom,
+.VPNavBarHamburger:focus-visible .top,
+.VPNavBarHamburger:focus-visible .middle,
+.VPNavBarHamburger:focus-visible .bottom {
+  background: var(--color-accent);
+}
+
+.VPNavBar .VPNavBarHamburger {
+  display: none !important;
+}
+
+.VPSkipLink {
+  font-size: 14px !important;
+  transition: color var(--duration) var(--ease);
+}
+
+.VPSkipLink:hover,
+.VPSkipLink:focus-visible {
+  color: var(--color-accent);
+}
+
+.VPSidebar {
+  background: var(--color-canvas) !important;
+  border-right: 1px solid var(--color-line);
+}
+
+.VPSidebarItem .text {
+  font-size: 16px;
+}
+
+.VPSidebarItem .link {
+  border-radius: var(--radius-control);
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.VPSidebarItem .link:hover,
+.VPSidebarItem .link:focus-visible {
+  color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.VPSidebarItem .link.active {
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-canvas));
+}
+
+.VPLocalNav {
+  background: var(--color-canvas);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.VPLocalNav button,
+.VPLocalNav .menu-text {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  transition: color var(--duration) var(--ease);
+}
+
+.VPLocalNav button:hover,
+.VPLocalNav button:focus-visible {
+  color: var(--color-accent);
+}
+
+.VPDoc {
+  padding-top: 48px !important;
+  padding-bottom: 80px !important;
+}
+
+.vp-doc h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.vp-doc a {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color var(--duration) var(--ease);
+}
+
+.vp-doc a:hover,
+.vp-doc a:focus-visible {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.wiki-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 40px;
+}
+
+.vp-doc .wiki-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding: 16px 24px;
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.wiki-entry::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: 0.5;
+  transform: rotate(45deg);
+  transition: transform var(--duration) var(--ease);
+}
+
+.vp-doc .wiki-entry:hover,
+.vp-doc .wiki-entry:focus-visible {
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  text-decoration: none;
+}
+
+.vp-doc .wiki-entry:hover::after,
+.vp-doc .wiki-entry:focus-visible::after {
+  transform: translateX(8px) rotate(45deg);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: var(--radius-container);
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: var(--radius-tag);
+}
+
+@media (max-width: 768px) {
+  .VPDoc {
+    padding-top: 32px !important;
+    padding-bottom: 64px !important;
+  }
+
+  .vp-doc h1 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
