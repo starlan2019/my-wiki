@@ -1,6 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import '@fontsource-variable/noto-sans-sc'
-import '@fontsource-variable/noto-serif-sc'
+import '@fontsource/smiley-sans'
 import './styles/tokens.css'
 import './styles/wiki.css'
 
