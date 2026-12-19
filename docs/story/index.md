@@ -11,6 +11,18 @@ next: false
 <script setup>
 import StoryTabs from '../.vitepress/theme/components/StoryTabs.vue'
 import ChapterList from '../.vitepress/theme/components/ChapterList.vue'
+import GuideTabs from '../.vitepress/theme/components/GuideTabs.vue'
+import DictionaryPanel from '../.vitepress/theme/components/DictionaryPanel.vue'
+import GalleryPanel from '../.vitepress/theme/components/GalleryPanel.vue'
+
+const extraChapters = [
+  {
+    items: [
+      { text: '番外一：你要来我家吃蛋糕吗', link: '/story/extra-1/' },
+      { text: '番外二：令人羞耻的游戏惩罚', link: '/story/extra-2/' },
+    ],
+  },
+]
 </script>
 
 <StoryTabs>
@@ -19,10 +31,18 @@ import ChapterList from '../.vitepress/theme/components/ChapterList.vue'
     <ChapterList />
   </template>
   <template #extra>
-    <p>暂未收录番外剧情。</p>
+    <h2 class="story-overview">剧情梗概</h2>
+    <ChapterList :groups="extraChapters" />
   </template>
   <template #guide>
-    <p>暂未收录图鉴与词典条目。</p>
+    <GuideTabs>
+      <template #codex>
+        <GalleryPanel />
+      </template>
+      <template #glossary="{ setDetailOpen }">
+        <DictionaryPanel @detail-change="setDetailOpen" />
+      </template>
+    </GuideTabs>
   </template>
   <template #theory>
     <p>暂未收录游戏理论。</p>
