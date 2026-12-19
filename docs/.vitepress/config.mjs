@@ -9,9 +9,10 @@ export default defineConfig({
   ],
   themeConfig: {
     sidebar: {
-      '/story/': [{ text: '通讯回忆', link: '/story/' }],
-      '/glossary/': [{ text: '词典备忘', link: '/glossary/' }],
-      '/gallery/': [{ text: '我的相册', link: '/gallery/' }],
+      '/story/': [{ text: '剧情纪事', link: '/story/' }],
+      '/characters/': [{ text: '通讯名录', link: '/characters/' }],
+      '/history/': [{ text: '次元编年', link: '/history/' }],
+      '/remakes/': [{ text: '重制企划', link: '/remakes/' }],
     },
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '目录',
