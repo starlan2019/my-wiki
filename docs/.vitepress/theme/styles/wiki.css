@@ -1,0 +1,103 @@
+html:root {
+  --vp-c-bg: var(--color-canvas);
+  --vp-c-bg-alt: var(--color-surface);
+  --vp-c-bg-elv: var(--color-canvas);
+  --vp-c-bg-soft: var(--color-surface);
+  --vp-c-text-1: var(--color-ink);
+  --vp-c-text-2: var(--color-muted);
+  --vp-c-text-3: var(--color-muted);
+  --vp-c-divider: var(--color-line);
+  --vp-c-border: var(--color-line);
+  --vp-c-gutter: var(--color-line);
+  --vp-c-brand-1: var(--color-link);
+  --vp-c-brand-2: var(--color-link);
+  --vp-c-brand-3: var(--color-link);
+  --vp-c-brand-soft: var(--color-surface);
+  --vp-font-family-base: var(--font-body);
+  --vp-nav-bg-color: var(--color-canvas);
+  --vp-local-nav-bg-color: var(--color-canvas);
+  --vp-nav-height: 64px;
+  background: var(--color-canvas);
+}
+
+body {
+  font: 16px/1.75 var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+body :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.VPNavBarTitle .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 16px;
+  padding: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  font: 500 14px/1.5 var(--font-body);
+  white-space: nowrap;
+}
+
+.VPNavBarTitle .title:is(:hover, :focus-visible) .back-home {
+  color: var(--color-link);
+  border-color: currentColor;
+}
+
+@media (max-width: 399px) {
+  .VPNavBarTitle .back-home ~ span { display: none; }
+}
+
+.VPNavBarTitle .title {
+  font: 700 20px/1.5 var(--font-display);
+}
+
+.VPNav :is(a, button):is(:hover, :focus-visible),
+.VPLocalNav button:is(:hover, :focus-visible) {
+  color: var(--color-link);
+}
+
+.vp-doc :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.vp-doc h1 { font-size: 32px; }
+.vp-doc h2 { font-size: 24px; }
+.vp-doc h3 { font-size: 20px; }
+
+.vp-doc :is(p, li) {
+  font-size: 16px;
+  line-height: 2;
+}
+
+.vp-doc a:not(.header-anchor) {
+  text-underline-offset: 0.2em;
+}
+
+.vp-doc a:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+}
+
+.vp-doc div[class*='language-'] { border-radius: var(--radius-container); }
+.vp-doc :not(pre) > code { border-radius: var(--radius-tag); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --color-canvas: #0c0c0c;
+  --color-surface: #191a19;
+  --color-ink: #f3f1eb;
+  --color-muted: #adafa9;
+  --color-line: #353735;
+  --color-link: #42b6ff;
+
+  /* 宋体的笔画粗细分明，适合短标题和目录。 */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
+  /* 思源黑体的小字号字形清楚，适合正文和栏目说明。 */
+  --font-body: 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --radius-container: 8px;
+  --radius-control: 4px;
+  --radius-tag: 2px;
+  --duration: 160ms;
+}

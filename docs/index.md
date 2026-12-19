@@ -1,3 +1,8 @@
-﻿# 欢迎来到我的 Wiki
-
-这是我的第一篇文章。
+---
+title: 首页
+isHome: true
+layout: page
+sidebar: false
+aside: false
+navbar: false
+---
