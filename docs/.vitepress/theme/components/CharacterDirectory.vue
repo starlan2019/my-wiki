@@ -1,11 +1,19 @@
 <script setup>
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { characters } from '../../data/characters.js'
+import characterPortraits from '../../data/characterPortraits.json'
 import { useDetailBack } from '../detailBack.js'
+import CharacterPortrait from './CharacterPortrait.vue'
 
 const selected = ref(null)
 const panel = ref(null)
 const list = ref(null)
+const selectedPortraits = computed(() => selected.value
+  ? characterPortraits[selected.value.id]?.images || []
+  : [])
+const selectedEasterEgg = computed(() => selected.value
+  ? characterPortraits[selected.value.id]?.easterEgg || ''
+  : '')
 let lastIndex = 0
 
 function scrollToPanel() {
@@ -60,13 +68,22 @@ useDetailBack(() => selected.value !== null, closeCharacter)
     </div>
 
     <article v-else class="character-detail" :aria-labelledby="`character-title-${selected.id}`">
-      <header class="profile-header">
-        <span class="card-role">{{ selected.role }}</span>
-        <h2 :id="`character-title-${selected.id}`" class="profile-name" tabindex="-1">
-          {{ selected.name }}
-          <span v-if="selected.alias" class="profile-alias">{{ selected.alias }}</span>
-        </h2>
-        <blockquote v-if="selected.quote" class="profile-quote">“{{ selected.quote }}”</blockquote>
+      <header class="profile-header" :class="{ 'has-portrait': selectedPortraits.length }">
+        <div class="profile-intro">
+          <span class="card-role">{{ selected.role }}</span>
+          <h2 :id="`character-title-${selected.id}`" class="profile-name" tabindex="-1">
+            {{ selected.name }}
+            <span v-if="selected.alias" class="profile-alias">{{ selected.alias }}</span>
+          </h2>
+          <blockquote v-if="selected.quote" class="profile-quote">“{{ selected.quote }}”</blockquote>
+        </div>
+        <CharacterPortrait
+          v-if="selectedPortraits.length"
+          :key="selected.id"
+          :images="selectedPortraits"
+          :easter-egg="selectedEasterEgg"
+          class="profile-portrait"
+        />
       </header>
       <h3 class="profile-heading">设定详情</h3>
       <dl class="profile-list">
@@ -198,7 +215,23 @@ useDetailBack(() => selected.value !== null, closeCharacter)
 }
 
 .profile-header {
-  margin: 0 0 32px;
+  margin: 32px 0;
+}
+
+.profile-header.has-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  column-gap: 24px;
+  align-items: start;
+}
+
+.profile-intro {
+  min-width: 0;
+}
+
+.profile-portrait {
+  width: 100%;
+  align-self: start;
 }
 
 .profile-name {
@@ -259,6 +292,19 @@ useDetailBack(() => selected.value !== null, closeCharacter)
 
 .profile-line strong {
   font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .profile-header.has-portrait {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .profile-header.has-portrait .profile-portrait {
+    order: -1;
+    justify-self: end;
+    width: min(240px, 64vw);
+  }
 }
 
 @media (max-width: 600px) {

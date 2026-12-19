@@ -1,11 +1,19 @@
 <script setup>
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { organizations } from '../../data/organizations.js'
+import organizationPortraits from '../../data/organizationPortraits.json'
 import { useDetailBack } from '../detailBack.js'
+import CharacterPortrait from './CharacterPortrait.vue'
 
 const selected = ref(null)
 const panel = ref(null)
 const list = ref(null)
+const selectedPortraits = computed(() => selected.value
+  ? organizationPortraits[selected.value.id]?.images || []
+  : [])
+const selectedEasterEgg = computed(() => selected.value
+  ? organizationPortraits[selected.value.id]?.easterEgg || ''
+  : '')
 let lastIndex = 0
 
 function scrollToPanel() {
@@ -60,13 +68,22 @@ useDetailBack(() => selected.value !== null, closeOrganization)
     </div>
 
     <article v-else class="organization-detail" :aria-labelledby="`organization-title-${selected.id}`">
-      <header class="profile-header">
-        <span class="card-role">{{ selected.role }}</span>
-        <h2 :id="`organization-title-${selected.id}`" class="profile-name" tabindex="-1">
-          {{ selected.name }}
-          <span v-if="selected.alias" class="profile-alias">{{ selected.alias }}</span>
-        </h2>
-        <blockquote v-if="selected.motto" class="profile-motto">{{ selected.motto }}</blockquote>
+      <header class="profile-header" :class="{ 'has-portrait': selectedPortraits.length }">
+        <div class="profile-intro">
+          <span class="card-role">{{ selected.role }}</span>
+          <h2 :id="`organization-title-${selected.id}`" class="profile-name" tabindex="-1">
+            {{ selected.name }}
+            <span v-if="selected.alias" class="profile-alias">{{ selected.alias }}</span>
+          </h2>
+          <blockquote v-if="selected.motto" class="profile-motto">{{ selected.motto }}</blockquote>
+        </div>
+        <CharacterPortrait
+          v-if="selectedPortraits.length"
+          :key="selected.id"
+          :images="selectedPortraits"
+          :easter-egg="selectedEasterEgg"
+          class="profile-portrait"
+        />
       </header>
       <h3 class="profile-heading">组织档案</h3>
       <dl class="profile-list">
@@ -193,7 +210,23 @@ useDetailBack(() => selected.value !== null, closeOrganization)
 }
 
 .profile-header {
-  margin: 0 0 32px;
+  margin: 32px 0;
+}
+
+.profile-header.has-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  column-gap: 24px;
+  align-items: start;
+}
+
+.profile-intro {
+  min-width: 0;
+}
+
+.profile-portrait {
+  width: 100%;
+  align-self: start;
 }
 
 .profile-name {
@@ -256,6 +289,19 @@ useDetailBack(() => selected.value !== null, closeOrganization)
 
 .profile-line strong {
   font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .profile-header.has-portrait {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .profile-header.has-portrait .profile-portrait {
+    order: -1;
+    justify-self: end;
+    width: min(240px, 64vw);
+  }
 }
 
 @media (max-width: 600px) {
