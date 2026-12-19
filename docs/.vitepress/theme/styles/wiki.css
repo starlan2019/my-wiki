@@ -94,6 +94,32 @@ body :is(a, button, summary, [tabindex]):focus-visible {
 .vp-doc div[class*='language-'] { border-radius: var(--radius-container); }
 .vp-doc :not(pre) > code { border-radius: var(--radius-tag); }
 
+@keyframes wiki-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wiki-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* VitePress 切换文档时复用顶栏，只对新挂载的正文做动画。 */
+  .home-screen,
+  .vp-doc > div {
+    animation: wiki-page-in 200ms ease-out;
+  }
+
+  .story-tabs ~ [role="tabpanel"] {
+    animation: wiki-panel-in var(--duration) ease-out;
+  }
+
+  .story-tabs button {
+    transition: color var(--duration), border-color var(--duration);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
