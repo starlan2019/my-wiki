@@ -1,11 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { activeDetailBack } from '../detailBack.js'
 
 const tabs = [
   { id: 'people', label: '人物' },
   { id: 'organizations', label: '组织' },
 ]
 const active = ref('people')
+const detailOpen = computed(() => activeDetailBack.value !== null)
 
 function moveFocus(event) {
   const direction = { ArrowLeft: -1, ArrowRight: 1, Home: 0, End: 0 }[event.key]
@@ -21,7 +23,7 @@ function moveFocus(event) {
 </script>
 
 <template>
-  <div class="directory-tabs" role="tablist" aria-label="通讯名录分类" @keydown="moveFocus">
+  <div v-show="!detailOpen" class="directory-tabs" role="tablist" aria-label="通讯名录分类" @keydown="moveFocus">
     <button
       v-for="tab in tabs"
       :id="`directory-tab-${tab.id}`"

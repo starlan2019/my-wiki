@@ -24,12 +24,16 @@ export default defineConfig({
       { text: '次元编年', link: '/history/', desc: '游戏运营与玩家社区沿革' },
       { text: '重制企划', link: '/remakes/', desc: '玩家重制版本与项目链接' },
       { text: '社区衍生', link: '/community/', desc: '玩家社群与同人作品档案' },
+      { text: 'IP衍生', link: '/ip/', desc: '官方衍生作品与跨媒介企划' },
     ],
     sidebar: {
       '/story/extra-1/': extraSidebar,
       '/story/extra-2/': extraSidebar,
       '/community/': [
         { text: '社区衍生', link: '/community/' },
+      ],
+      '/ip/': [
+        { text: 'IP衍生', link: '/ip/' },
       ],
       '/story/': [
         {
