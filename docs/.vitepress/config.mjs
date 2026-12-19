@@ -1,5 +1,15 @@
 import { defineConfig } from 'vitepress'
 
+const extraSidebar = [
+  {
+    text: '番外',
+    items: [
+      { text: '番外一：你要来我家吃蛋糕吗', link: '/story/extra-1/' },
+      { text: '番外二：令人羞耻的游戏惩罚', link: '/story/extra-2/' },
+    ],
+  },
+]
+
 export default defineConfig({
   lang: 'zh-CN',
   title: '异次元通讯 Wiki',
@@ -15,6 +25,8 @@ export default defineConfig({
       { text: '重制企划', link: '/remakes/', desc: '玩家重制版本与项目链接' },
     ],
     sidebar: {
+      '/story/extra-1/': extraSidebar,
+      '/story/extra-2/': extraSidebar,
       '/story/': [
         {
           text: '第一季 · 馆系列',

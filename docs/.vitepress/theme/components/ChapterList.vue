@@ -1,12 +1,15 @@
 <script setup>
+import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
+const props = defineProps({ groups: Array })
 const { theme } = useData()
+const seasons = computed(() => props.groups ?? theme.value.sidebar['/story/'])
 </script>
 
 <template>
-  <section v-for="season in theme.sidebar['/story/']" :key="season.text" class="season">
-    <h2>{{ season.text }}</h2>
+  <section v-for="season in seasons" :key="season.text || season.items[0].link" class="season">
+    <h2 v-if="season.text">{{ season.text }}</h2>
     <a v-for="chapter in season.items" :key="chapter.link" class="chapter" :href="withBase(chapter.link)">
       <img v-if="chapter.cover" :src="withBase(chapter.cover)" alt="" loading="lazy" />
       <span>{{ chapter.text }}</span>

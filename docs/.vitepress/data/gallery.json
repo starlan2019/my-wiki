@@ -1,0 +1,437 @@
+[
+  {
+    "id": "S1",
+    "title": "第一章",
+    "items": [
+      {
+        "code": "S1-01",
+        "thumb": "/assets/gallery/thumbs/S1-01.webp",
+        "full": "/assets/gallery/full/S1-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S1-02",
+        "thumb": "/assets/gallery/thumbs/S1-02.webp",
+        "full": "/assets/gallery/full/S1-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S1-03",
+        "thumb": "/assets/gallery/thumbs/S1-03.webp",
+        "full": "/assets/gallery/full/S1-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S1-04",
+        "thumb": "/assets/gallery/thumbs/S1-04.webp",
+        "full": "/assets/gallery/full/S1-04.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S1-05",
+        "thumb": "/assets/gallery/thumbs/S1-05.webp",
+        "full": "/assets/gallery/full/S1-05.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "S2",
+    "title": "第二章",
+    "items": [
+      {
+        "code": "S2-01",
+        "thumb": "/assets/gallery/thumbs/S2-01.webp",
+        "full": "/assets/gallery/full/S2-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-02",
+        "thumb": "/assets/gallery/thumbs/S2-02.webp",
+        "full": "/assets/gallery/full/S2-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-03",
+        "thumb": "/assets/gallery/thumbs/S2-03.webp",
+        "full": "/assets/gallery/full/S2-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-04",
+        "thumb": "/assets/gallery/thumbs/S2-04.webp",
+        "full": "/assets/gallery/full/S2-04.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-05",
+        "thumb": "/assets/gallery/thumbs/S2-05.webp",
+        "full": "/assets/gallery/full/S2-05.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-06",
+        "thumb": "/assets/gallery/thumbs/S2-06.webp",
+        "full": "/assets/gallery/full/S2-06.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-07",
+        "thumb": "/assets/gallery/thumbs/S2-07.webp",
+        "full": "/assets/gallery/full/S2-07.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S2-08",
+        "thumb": "/assets/gallery/thumbs/S2-08.webp",
+        "full": "/assets/gallery/full/S2-08.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "S3",
+    "title": "第三章",
+    "items": [
+      {
+        "code": "S3-01",
+        "thumb": "/assets/gallery/thumbs/S3-01.webp",
+        "full": "/assets/gallery/full/S3-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S3-02",
+        "thumb": "/assets/gallery/thumbs/S3-02.webp",
+        "full": "/assets/gallery/full/S3-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S3-03",
+        "thumb": "/assets/gallery/thumbs/S3-03.webp",
+        "full": "/assets/gallery/full/S3-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S3-04",
+        "thumb": "/assets/gallery/thumbs/S3-04.webp",
+        "full": "/assets/gallery/full/S3-04.jpg",
+        "width": 1000,
+        "height": 750,
+        "thumbWidth": 480,
+        "thumbHeight": 360
+      }
+    ]
+  },
+  {
+    "id": "S4",
+    "title": "第四章",
+    "items": [
+      {
+        "code": "S4-01",
+        "thumb": "/assets/gallery/thumbs/S4-01.webp",
+        "full": "/assets/gallery/full/S4-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S4-02",
+        "thumb": "/assets/gallery/thumbs/S4-02.webp",
+        "full": "/assets/gallery/full/S4-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S4-03",
+        "thumb": "/assets/gallery/thumbs/S4-03.webp",
+        "full": "/assets/gallery/full/S4-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S4-04",
+        "thumb": "/assets/gallery/thumbs/S4-04.webp",
+        "full": "/assets/gallery/full/S4-04.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S4-05",
+        "thumb": "/assets/gallery/thumbs/S4-05.webp",
+        "full": "/assets/gallery/full/S4-05.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S4-06",
+        "thumb": "/assets/gallery/thumbs/S4-06.webp",
+        "full": "/assets/gallery/full/S4-06.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "S5",
+    "title": "第五章",
+    "items": [
+      {
+        "code": "S5-01",
+        "thumb": "/assets/gallery/thumbs/S5-01.webp",
+        "full": "/assets/gallery/full/S5-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S5-02",
+        "thumb": "/assets/gallery/thumbs/S5-02.webp",
+        "full": "/assets/gallery/full/S5-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S5-03",
+        "thumb": "/assets/gallery/thumbs/S5-03.webp",
+        "full": "/assets/gallery/full/S5-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S5-04",
+        "thumb": "/assets/gallery/thumbs/S5-04.webp",
+        "full": "/assets/gallery/full/S5-04.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S5-05",
+        "thumb": "/assets/gallery/thumbs/S5-05.webp",
+        "full": "/assets/gallery/full/S5-05.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S5-06",
+        "thumb": "/assets/gallery/thumbs/S5-06.webp",
+        "full": "/assets/gallery/full/S5-06.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "S6",
+    "title": "第六章",
+    "items": [
+      {
+        "code": "S6-01",
+        "thumb": "/assets/gallery/thumbs/S6-01.webp",
+        "full": "/assets/gallery/full/S6-01.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-02",
+        "thumb": "/assets/gallery/thumbs/S6-02.webp",
+        "full": "/assets/gallery/full/S6-02.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-03",
+        "thumb": "/assets/gallery/thumbs/S6-03.webp",
+        "full": "/assets/gallery/full/S6-03.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-04",
+        "thumb": "/assets/gallery/thumbs/S6-04.webp",
+        "full": "/assets/gallery/full/S6-04.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-05",
+        "thumb": "/assets/gallery/thumbs/S6-05.webp",
+        "full": "/assets/gallery/full/S6-05.jpg",
+        "width": 980,
+        "height": 1749,
+        "thumbWidth": 269,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-06",
+        "thumb": "/assets/gallery/thumbs/S6-06.webp",
+        "full": "/assets/gallery/full/S6-06.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      },
+      {
+        "code": "S6-07",
+        "thumb": "/assets/gallery/thumbs/S6-07.webp",
+        "full": "/assets/gallery/full/S6-07.jpg",
+        "width": 1080,
+        "height": 1920,
+        "thumbWidth": 270,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "E1",
+    "title": "番外一",
+    "items": [
+      {
+        "code": "E1-01",
+        "thumb": "/assets/gallery/thumbs/E1-01.webp",
+        "full": "/assets/gallery/full/E1-01.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "E1-02",
+        "thumb": "/assets/gallery/thumbs/E1-02.webp",
+        "full": "/assets/gallery/full/E1-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "E1-03",
+        "thumb": "/assets/gallery/thumbs/E1-03.webp",
+        "full": "/assets/gallery/full/E1-03.png",
+        "width": 1085,
+        "height": 1450,
+        "thumbWidth": 359,
+        "thumbHeight": 480
+      }
+    ]
+  },
+  {
+    "id": "E2",
+    "title": "番外二",
+    "items": [
+      {
+        "code": "E2-01",
+        "thumb": "/assets/gallery/thumbs/E2-01.webp",
+        "full": "/assets/gallery/full/E2-01.jpg",
+        "width": 1000,
+        "height": 750,
+        "thumbWidth": 480,
+        "thumbHeight": 360
+      },
+      {
+        "code": "E2-02",
+        "thumb": "/assets/gallery/thumbs/E2-02.webp",
+        "full": "/assets/gallery/full/E2-02.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "E2-03",
+        "thumb": "/assets/gallery/thumbs/E2-03.webp",
+        "full": "/assets/gallery/full/E2-03.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "E2-04",
+        "thumb": "/assets/gallery/thumbs/E2-04.webp",
+        "full": "/assets/gallery/full/E2-04.jpg",
+        "width": 1440,
+        "height": 1920,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
+  }
+]
