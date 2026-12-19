@@ -1,0 +1,91 @@
+{
+  "miko": {
+    "images": [
+      "/assets/character-cards/miko/miko-01.webp",
+      "/assets/character-cards/miko/miko-02.webp",
+      "/assets/character-cards/miko/miko-03.webp",
+      "/assets/character-cards/miko/miko-04.webp",
+      "/assets/character-cards/miko/miko-05.webp",
+      "/assets/character-cards/miko/miko-06.webp",
+      "/assets/character-cards/miko/miko-07.webp",
+      "/assets/character-cards/miko/miko-08.webp",
+      "/assets/character-cards/miko/miko-09.webp",
+      "/assets/character-cards/miko/miko-10.webp",
+      "/assets/character-cards/miko/miko-11.webp",
+      "/assets/character-cards/miko/miko-12.webp",
+      "/assets/character-cards/miko/miko-13.webp",
+      "/assets/character-cards/miko/miko-14.webp",
+      "/assets/character-cards/miko/miko-15.webp",
+      "/assets/character-cards/miko/miko-16.webp",
+      "/assets/character-cards/miko/miko-17.webp",
+      "/assets/character-cards/miko/miko-18.webp",
+      "/assets/character-cards/miko/miko-19.webp",
+      "/assets/character-cards/miko/miko-20.webp",
+      "/assets/character-cards/miko/miko-21.webp",
+      "/assets/character-cards/miko/miko-22.webp",
+      "/assets/character-cards/miko/miko-23.webp",
+      "/assets/character-cards/miko/miko-24.webp",
+      "/assets/character-cards/miko/miko-25.webp",
+      "/assets/character-cards/miko/miko-26.webp",
+      "/assets/character-cards/miko/miko-27.webp",
+      "/assets/character-cards/miko/miko-28.webp",
+      "/assets/character-cards/miko/miko-29.webp",
+      "/assets/character-cards/miko/miko-30.webp",
+      "/assets/character-cards/miko/miko-31.webp",
+      "/assets/character-cards/miko/miko-32.webp",
+      "/assets/character-cards/miko/miko-33.webp",
+      "/assets/character-cards/miko/miko-34.webp",
+      "/assets/character-cards/miko/miko-35.webp",
+      "/assets/character-cards/miko/miko-36.webp",
+      "/assets/character-cards/miko/miko-37.webp",
+      "/assets/character-cards/miko/miko-38.webp",
+      "/assets/character-cards/miko/miko-39.webp",
+      "/assets/character-cards/miko/miko-40.webp",
+      "/assets/character-cards/miko/miko-41.webp"
+    ],
+    "easterEgg": "/assets/character-cards/miko/miko-easter.webp"
+  },
+  "iris": {
+    "images": [
+      "/assets/character-cards/iris/iris-01.webp",
+      "/assets/character-cards/iris/iris-02.webp",
+      "/assets/character-cards/iris/iris-03.webp"
+    ]
+  },
+  "lily": {
+    "images": [
+      "/assets/character-cards/lily/lily-01.webp",
+      "/assets/character-cards/lily/lily-02.webp"
+    ]
+  },
+  "eric": {
+    "images": [
+      "/assets/character-cards/eric/eric-01.webp"
+    ]
+  },
+  "miko-father": {
+    "images": [
+      "/assets/character-cards/miko-father/miko-father-01.webp"
+    ]
+  },
+  "miko-mother": {
+    "images": [
+      "/assets/character-cards/miko-mother/miko-mother-01.webp"
+    ]
+  },
+  "eric-father": {
+    "images": [
+      "/assets/character-cards/eric-father/eric-father-01.webp"
+    ]
+  },
+  "eric-mother": {
+    "images": [
+      "/assets/character-cards/eric-mother/eric-mother-01.webp"
+    ]
+  },
+  "viola": {
+    "images": [
+      "/assets/character-cards/viola/viola-01.webp"
+    ]
+  }
+}
