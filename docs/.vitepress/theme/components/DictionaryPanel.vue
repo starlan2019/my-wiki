@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
 import { dictionaryEntries } from '../../data/dictionary.js'
+import { useDetailBack } from '../detailBack.js'
 
 const emit = defineEmits(['detail-change'])
 const entries = dictionaryEntries.map(entry => ({
@@ -45,6 +46,8 @@ async function goToEntry(index) {
   await nextTick()
   scrollToPanel()
 }
+
+useDetailBack(() => selected.value !== null, closeEntry)
 </script>
 
 <template>

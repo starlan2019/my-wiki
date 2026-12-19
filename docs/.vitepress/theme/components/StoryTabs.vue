@@ -36,17 +36,17 @@ function moveFocus(event) {
       @click="active = tab.id"
     >{{ tab.label }}</button>
   </div>
-  <div
-    v-for="tab in tabs"
-    v-show="active === tab.id"
-    :id="`story-panel-${tab.id}`"
-    :key="tab.id"
-    role="tabpanel"
-    :aria-labelledby="`story-tab-${tab.id}`"
-    tabindex="0"
-  >
-    <slot :name="tab.id" />
-  </div>
+  <template v-for="tab in tabs" :key="tab.id">
+    <div
+      v-if="active === tab.id"
+      :id="`story-panel-${tab.id}`"
+      role="tabpanel"
+      :aria-labelledby="`story-tab-${tab.id}`"
+      tabindex="0"
+    >
+      <slot :name="tab.id" />
+    </div>
+  </template>
 </template>
 
 <style scoped>

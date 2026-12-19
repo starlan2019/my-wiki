@@ -14,6 +14,7 @@ import ChapterList from '../.vitepress/theme/components/ChapterList.vue'
 import GuideTabs from '../.vitepress/theme/components/GuideTabs.vue'
 import DictionaryPanel from '../.vitepress/theme/components/DictionaryPanel.vue'
 import GalleryPanel from '../.vitepress/theme/components/GalleryPanel.vue'
+import TheoryPanel from '../.vitepress/theme/components/TheoryPanel.vue'
 
 const extraChapters = [
   {
@@ -45,7 +46,7 @@ const extraChapters = [
     </GuideTabs>
   </template>
   <template #theory>
-    <p>暂未收录游戏理论。</p>
+    <TheoryPanel />
   </template>
 </StoryTabs>
 
@@ -55,4 +56,5 @@ h2.story-overview {
   padding: 0;
   border: none;
 }
+
 </style>
