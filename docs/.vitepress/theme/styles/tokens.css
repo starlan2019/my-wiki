@@ -1,23 +1,18 @@
 :root {
   color-scheme: dark;
+  --color-canvas: #0c0c0c;
+  --color-surface: #191a19;
+  --color-ink: #f3f1eb;
+  --color-muted: #adafa9;
+  --color-line: #353735;
+  --color-link: #42b6ff;
 
-  /* 六个语义色：夜蓝画布、面板、冷白文字、蓝灰辅助、电光青、深电蓝 */
-  --color-canvas: #060b14;
-  --color-surface: #0d1a2d;
-  --color-ink: #e9f7ff;
-  --color-muted: #89a8c8;
-  --color-cyan: #43dcff;
-  --color-blue: #2f8fff;
-
-  /* 圆角三档：容器、控件、标签 */
-  --radius-container: 16px;
+  /* 宋体的笔画粗细分明，适合短标题和目录。 */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
+  /* 思源黑体的小字号字形清楚，适合正文和栏目说明。 */
+  --font-body: 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --radius-container: 8px;
   --radius-control: 4px;
   --radius-tag: 2px;
-
-  /* 得意黑的倾斜与尖角呼应 Logo 字形，思源黑体负责正文阅读 */
-  --font-display: 'Smiley Sans', 'Noto Sans SC Variable', sans-serif;
-  --font-body: 'Noto Sans SC Variable', 'Noto Sans SC', sans-serif;
-
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --duration: 200ms;
+  --duration: 160ms;
 }

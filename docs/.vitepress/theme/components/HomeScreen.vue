@@ -1,81 +1,65 @@
 <script setup>
-import { withBase } from 'vitepress'
-import CitySkyline from './CitySkyline.vue'
+import { useData, withBase } from 'vitepress'
 
-const menuItems = [
-  {
-    index: '01',
-    title: '剧情纪事',
-    desc: '世界观时间线与全六章剧情梗概',
-    href: '/story/',
-  },
-  {
-    index: '02',
-    title: '通讯名录',
-    desc: 'Miko 与核心登场人物角色档案',
-    href: '/characters/',
-  },
-  {
-    index: '03',
-    title: '次元编年',
-    desc: '官方兴衰史与民间社区演化纪实',
-    href: '/history/',
-  },
-  {
-    index: '04',
-    title: '重制企划',
-    desc: '各民间重制版本详情与指路',
-    href: '/remakes/',
-  },
-]
+const { theme } = useData()
 </script>
 
 <template>
   <div class="home-screen">
-    <div class="home-grid" aria-hidden="true"></div>
-    <div class="home-halo" aria-hidden="true"></div>
-    <CitySkyline />
+    <a class="home-skip" href="#home-menu">跳到目录</a>
+    <main>
+      <header class="home-brand">
+        <h1>异次元通讯 <em>Wiki</em></h1>
+        <p>非官方游戏资料站</p>
+        <svg class="home-mark" viewBox="0 0 128 96" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(8 83 35)">
+            <path d="M56 16h53q8 0 8 8v25q0 8-8 8h-3v11L91 57H56q-8 0-8-8V24q0-8 8-8Z" />
+            <path d="M65 31h35M65 41h23" />
+          </g>
+          <g transform="rotate(-7 43 60)">
+            <path fill="var(--color-canvas)" d="M19 36h49q9 0 9 9v23q0 9-9 9H38L22 89V77h-3q-9 0-9-9V45q0-9 9-9Z" />
+            <path stroke-width="5" d="M31 56h.1M43 56h.1M55 56h.1" />
+          </g>
+          <path d="m13 21 8 6m3-16 5 10m10-15-1 11" />
+        </svg>
+      </header>
+      <section class="home-notice" aria-labelledby="notice-title" tabindex="0">
+        <h2 id="notice-title">【异次元通讯Wiki 项目简介】</h2>
+        <div class="notice-body">
+          <h3>一、 站点性质</h3>
+          <p>本站点为《异次元通讯》全系列作品的民间非营利性数字化资料库，致力于系统整理游戏自 2016 年上线至今的相关历史文献、设定考据与衍生社区发展轨迹，为研究者与玩家提供客观、完整的信息检索服务。</p>
 
-    <a class="home-skip" href="#home-menu">跳到栏目</a>
+          <h3>二、 收录范围与架构</h3>
+          <ol>
+            <li>作品纪事：收录第一季（馆系列·1-3章）与第二季（院系列·4-6章）的基础世界观设定、时间线年表及全章节剧情梗概。</li>
+            <li>人物档案：归档核心登场角色的背景资料、性格特征、关键事件关联与行为逻辑考证。</li>
+            <li>历史文献：如实记录游戏自 2016 年上线、2018 年版号调整导致官方停更，到后续衍生企划停滞的完整商业历程。</li>
+            <li>民间重制专栏：中立陈列各民间团队（包括次元复苏、梦旅人工作室、Lenz 等）的技术路线、版本进展与公开获取途径。</li>
+          </ol>
 
-    <main class="home-stage">
-      <div class="home-panel">
-        <header class="home-brand">
-          <h1 class="home-title">
-            <img
-              src="/assets/wiki-title.webp"
-              alt="异次元通讯 Wiki"
-              width="1376"
-              height="274"
-            >
-          </h1>
+          <h3>三、 版权与中立性声明</h3>
+          <ol>
+            <li>著作权说明：《异次元通讯》原作的全部文本、世界观、美术及视听资产之知识产权均归原开发商广州睿果信息科技有限公司（含原次元社团队）所有。</li>
+            <li>社区立场：本站严格遵循中立客观原则，仅收录公开可查证的客观事实与开发动态，不介入任何社群间的内部争议。</li>
+            <li>勘误协作：由于部分早期文本存在历史缺失或版本错漏，欢迎社区共同参与校订与补充。</li>
+            <li>改进建议：如果您在查阅资料时遇到不便，或对栏目分类、页面排版有更好的想法，欢迎提出建议。也欢迎告诉我们，您希望本站今后收录哪些内容。</li>
+          </ol>
+          <p class="notice-signature">—— 异次元通讯 Wiki</p>
+        </div>
+      </section>
 
-          <p class="home-status">
-            <span class="home-status-dot" aria-hidden="true">●</span>
-            <span class="home-status-en">SIGNAL CONNECTED</span>
-            <span class="home-status-divider" aria-hidden="true">//</span>
-            <span>异次元通讯非官方资料归档库</span>
-          </p>
-        </header>
-
-        <nav id="home-menu" class="home-menu" aria-label="核心栏目">
-          <a
-            v-for="item in menuItems"
-            :key="item.index"
-            class="menu-item"
-            :href="withBase(item.href)"
-          >
-            <span class="menu-index" aria-hidden="true">{{ item.index }}</span>
-            <span class="menu-title">{{ item.title }}</span>
-            <span class="menu-desc">{{ item.desc }}</span>
-            <span class="menu-arrow" aria-hidden="true">&gt;</span>
-          </a>
-        </nav>
-      </div>
+      <nav id="home-menu" class="home-menu" aria-label="资料目录">
+        <a v-for="(item, i) in theme.nav" :key="item.link" :href="withBase(item.link)">
+          <span class="menu-index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="menu-title">{{ item.text }}</span>
+          <span class="menu-desc">{{ item.desc }}</span>
+          <svg class="menu-arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none" />
+          </svg>
+        </a>
+      </nav>
     </main>
-
-    <footer class="home-footer">
-      <p>非官方民间资料站 · 原作归属广州睿果信息科技</p>
-    </footer>
+    <footer class="home-footer">原作归属广州睿果信息科技</footer>
   </div>
 </template>

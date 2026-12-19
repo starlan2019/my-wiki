@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+﻿import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -8,14 +8,14 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
   ],
   themeConfig: {
-    sidebar: {
-      '/story/': [{ text: '剧情纪事', link: '/story/' }],
-      '/characters/': [{ text: '通讯名录', link: '/characters/' }],
-      '/history/': [{ text: '次元编年', link: '/history/' }],
-      '/remakes/': [{ text: '重制企划', link: '/remakes/' }],
-    },
+    nav: [
+      { text: '剧情纪事', link: '/story/', desc: '六章剧情与故事时间线' },
+      { text: '通讯名录', link: '/characters/', desc: 'Miko 与其他登场人物' },
+      { text: '次元编年', link: '/history/', desc: '游戏运营与玩家社区沿革' },
+      { text: '重制企划', link: '/remakes/', desc: '玩家重制版本与项目链接' },
+    ],
+    outline: { label: '本页目录' },
     returnToTopLabel: '回到顶部',
-    sidebarMenuLabel: '目录',
     skipToContentLabel: '跳到正文',
   },
 })

@@ -1,54 +1,29 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--color-canvas);
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 html:root {
   --vp-c-bg: var(--color-canvas);
-  --vp-c-bg-alt: var(--color-canvas);
-  --vp-c-bg-elv: var(--color-surface);
+  --vp-c-bg-alt: var(--color-surface);
+  --vp-c-bg-elv: var(--color-canvas);
   --vp-c-bg-soft: var(--color-surface);
   --vp-c-text-1: var(--color-ink);
   --vp-c-text-2: var(--color-muted);
   --vp-c-text-3: var(--color-muted);
-  --vp-c-divider: color-mix(in srgb, var(--color-muted) 28%, transparent);
-  --vp-c-border: color-mix(in srgb, var(--color-muted) 42%, transparent);
-  --vp-c-gutter: color-mix(in srgb, var(--color-muted) 28%, transparent);
-  --vp-c-brand-1: var(--color-cyan);
-  --vp-c-brand-2: var(--color-cyan);
-  --vp-c-brand-3: var(--color-blue);
-  --vp-c-brand-soft: color-mix(in srgb, var(--color-cyan) 12%, var(--color-canvas));
-  --vp-c-default-1: var(--color-ink);
-  --vp-c-default-2: var(--color-muted);
-  --vp-c-default-3: var(--color-surface);
-  --vp-c-default-soft: var(--color-surface);
+  --vp-c-divider: var(--color-line);
+  --vp-c-border: var(--color-line);
+  --vp-c-gutter: var(--color-line);
+  --vp-c-brand-1: var(--color-link);
+  --vp-c-brand-2: var(--color-link);
+  --vp-c-brand-3: var(--color-link);
+  --vp-c-brand-soft: var(--color-surface);
   --vp-font-family-base: var(--font-body);
-  --vp-nav-height: 72px;
-  --vp-nav-bg-color: var(--color-surface);
-  --vp-sidebar-bg-color: var(--color-canvas);
+  --vp-nav-bg-color: var(--color-canvas);
   --vp-local-nav-bg-color: var(--color-canvas);
-  --vp-code-block-bg: var(--color-surface);
-  --vp-code-color: var(--color-ink);
-  --vp-code-bg: var(--color-surface);
+  --vp-nav-height: 64px;
+  background: var(--color-canvas);
 }
 
 body {
-  margin: 0;
-  background: var(--color-canvas);
+  font: 16px/1.75 var(--font-body);
   color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  background: var(--color-canvas);
 }
 
 ::selection {
@@ -56,161 +31,73 @@ body {
   color: var(--color-canvas);
 }
 
-:where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 8px;
+body :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
 }
 
-/* 顶部只保留 Logo，不放分区导航 */
-.VPNav {
+.VPNavBarTitle .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 16px;
+  padding: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+  font: 500 14px/1.5 var(--font-body);
+  white-space: nowrap;
+}
+
+.VPNavBarTitle .title:is(:hover, :focus-visible) .back-home {
+  color: var(--color-link);
+  border-color: currentColor;
+}
+
+@media (max-width: 399px) {
+  .VPNavBarTitle .back-home ~ span { display: none; }
 }
 
 .VPNavBarTitle .title {
-  height: var(--vp-nav-height);
-  transition: filter var(--duration) var(--ease);
+  font: 700 20px/1.5 var(--font-display);
 }
 
-.VPNavBarTitle .title:hover,
-.VPNavBarTitle .title:focus-visible {
-  filter: brightness(1.12) drop-shadow(0 0 8px color-mix(in srgb, var(--color-cyan) 45%, transparent));
+.VPNav :is(a, button):is(:hover, :focus-visible),
+.VPLocalNav button:is(:hover, :focus-visible) {
+  color: var(--color-link);
 }
 
-.VPNavBarHamburger:hover .top,
-.VPNavBarHamburger:hover .middle,
-.VPNavBarHamburger:hover .bottom,
-.VPNavBarHamburger:focus-visible .top,
-.VPNavBarHamburger:focus-visible .middle,
-.VPNavBarHamburger:focus-visible .bottom {
-  background: var(--color-cyan);
-}
-
-.VPNavBar .VPNavBarHamburger {
-  display: none !important;
-}
-
-.VPSkipLink {
-  font-size: 14px !important;
-  transition: color var(--duration) var(--ease);
-}
-
-.VPSkipLink:hover,
-.VPSkipLink:focus-visible {
-  color: var(--color-cyan);
-}
-
-/* 当前分区的侧栏 */
-.VPSidebar {
-  background: var(--color-canvas) !important;
-  border-right: 1px solid color-mix(in srgb, var(--color-muted) 24%, transparent);
-}
-
-.VPSidebarItem .text {
-  font-size: 16px;
-}
-
-.VPSidebarItem .link {
-  border-radius: var(--radius-control);
-  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
-}
-
-.VPSidebarItem .link:hover,
-.VPSidebarItem .link:focus-visible {
-  color: var(--color-cyan);
-  background: var(--color-surface);
-}
-
-.VPSidebarItem .link.active {
-  color: var(--color-cyan);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--color-cyan) 18%, transparent), color-mix(in srgb, var(--color-blue) 8%, transparent));
-}
-
-.VPLocalNav {
-  background: var(--color-canvas);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
-}
-
-.VPLocalNav button,
-.VPLocalNav .menu-text {
-  font-size: 14px !important;
-  line-height: 1.5 !important;
-  transition: color var(--duration) var(--ease);
-}
-
-.VPLocalNav button:hover,
-.VPLocalNav button:focus-visible {
-  color: var(--color-cyan);
-}
-
-/* 文档内容 */
-.VPDoc {
-  padding-top: 48px !important;
-  padding-bottom: 80px !important;
-}
-
-.vp-doc h1 {
-  margin: 0;
-  color: var(--color-ink);
+.vp-doc :is(h1, h2, h3) {
   font-family: var(--font-display);
-  font-size: 48px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.5;
 }
 
-.vp-doc p,
-.vp-doc li {
-  color: var(--color-ink);
+.vp-doc h1 { font-size: 32px; }
+.vp-doc h2 { font-size: 24px; }
+.vp-doc h3 { font-size: 20px; }
+
+.vp-doc :is(p, li) {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 2;
 }
 
-.vp-doc a {
-  color: var(--color-cyan);
-  font-weight: 500;
-  text-decoration: none;
-  text-underline-offset: 4px;
-  transition: color var(--duration) var(--ease);
+.vp-doc a:not(.header-anchor) {
+  text-underline-offset: 0.2em;
 }
 
-.vp-doc a:hover,
-.vp-doc a:focus-visible {
+.vp-doc a:is(:hover, :focus-visible) {
   color: var(--color-ink);
-  text-decoration: underline;
 }
 
-.vp-doc div[class*='language-'] {
-  border-radius: var(--radius-container);
-}
-
-.vp-doc :not(pre) > code {
-  border-radius: var(--radius-tag);
-}
-
-@media (max-width: 768px) {
-  html:root {
-    --vp-nav-height: 64px;
-  }
-
-  .VPDoc {
-    padding-top: 32px !important;
-    padding-bottom: 64px !important;
-  }
-
-  .vp-doc h1 {
-    font-size: 32px;
-  }
-}
+.vp-doc div[class*='language-'] { border-radius: var(--radius-container); }
+.vp-doc :not(pre) > code { border-radius: var(--radius-tag); }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  *, *::before, *::after {
+    animation: none !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
