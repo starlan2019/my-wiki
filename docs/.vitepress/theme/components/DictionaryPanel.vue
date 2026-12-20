@@ -29,7 +29,7 @@ async function openEntry(entry, index) {
   emit('detail-change', true)
   await nextTick()
   scrollToPanel()
-  panel.value?.querySelector('.dictionary-back')?.focus({ preventScroll: true })
+  panel.value?.querySelector('.detail-name')?.focus({ preventScroll: true })
 }
 
 async function closeEntry() {
@@ -70,18 +70,12 @@ useDetailBack(() => selected.value !== null, closeEntry)
       </div>
     </template>
     <article v-else class="dictionary-detail">
-      <button type="button" class="dictionary-back" @click="closeEntry">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M14 8H2m5-5L2 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        返回词典
-      </button>
       <header class="detail-header">
         <p class="detail-meta">
           <span class="entry-id">{{ selected.id }}</span>
           <span class="detail-chapter">{{ selected.chapter }}</span>
         </p>
-        <h2 :id="`dictionary-title-${selected.id}`" class="detail-name">{{ selected.name }}</h2>
+        <h2 :id="`dictionary-title-${selected.id}`" class="detail-name" tabindex="-1">{{ selected.name }}</h2>
       </header>
       <p class="entry-content">{{ selected.content }}</p>
       <nav class="entry-nav" aria-label="词条翻页">
@@ -172,26 +166,6 @@ useDetailBack(() => selected.value !== null, closeEntry)
   font-size: 14px;
   line-height: 24px;
   white-space: nowrap;
-}
-
-.dictionary-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: 500 14px/1.5 var(--font-body);
-  cursor: pointer;
-  transition: color var(--duration), border-color var(--duration);
-}
-
-.dictionary-back:is(:hover, :focus-visible) {
-  color: var(--color-link);
-  border-color: currentColor;
 }
 
 .detail-header {
