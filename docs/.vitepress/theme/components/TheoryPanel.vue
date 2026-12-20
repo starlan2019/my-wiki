@@ -38,7 +38,7 @@ async function openItem(item, index) {
   selected.value = item
   await nextTick()
   scrollToPanel()
-  panel.value?.querySelector('.theory-back')?.focus({ preventScroll: true })
+  panel.value?.querySelector('.theory-title')?.focus({ preventScroll: true })
 }
 
 async function closeItem() {
@@ -68,13 +68,7 @@ useDetailBack(() => selected.value !== null, closeItem)
       </button>
     </div>
     <article v-else class="theory-detail">
-      <button type="button" class="theory-back" @click="closeItem">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M14 8H2m5-5L2 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        返回游戏理论
-      </button>
-      <h2>{{ selected.title }}</h2>
+      <h2 class="theory-title" tabindex="-1">{{ selected.title }}</h2>
       <p v-for="text in selected.paragraphs" :key="text">{{ text }}</p>
       <p v-for="fact in selected.facts" :key="fact.label">
         <strong>{{ fact.label }}：</strong>{{ fact.text }}
@@ -125,26 +119,6 @@ useDetailBack(() => selected.value !== null, closeItem)
 
 .theory-detail {
   animation: wiki-panel-in var(--duration) ease-out;
-}
-
-.theory-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: 500 14px/1.5 var(--font-body);
-  cursor: pointer;
-  transition: color var(--duration), border-color var(--duration);
-}
-
-.theory-back:is(:hover, :focus-visible) {
-  color: var(--color-link);
-  border-color: currentColor;
 }
 
 .theory-detail h2 {
