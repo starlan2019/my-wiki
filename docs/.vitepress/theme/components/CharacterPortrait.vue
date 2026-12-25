@@ -16,8 +16,7 @@ const celebrating = ref(false)
 const confetti = isEasterEgg ? createConfetti() : []
 let bag = []
 let timer
-let pendingSrc = null
-let preloader = null
+let nextEntry = null
 
 function createConfetti() {
   const colors = ['#f6d365', '#ffc4d6', '#8bd3ff', '#c6f1d6', '#f3f1eb']
@@ -54,22 +53,32 @@ function pickNext() {
   return bag.shift()
 }
 
-function advance() {
-  if (isEasterEgg || document.hidden || props.images.length < 2 || pendingSrc) return
-  const next = pickNext()
+function canRotate() {
+  return !isEasterEgg
+    && props.images.length > 1
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function prepareNext() {
+  if (!canRotate() || nextEntry) return
+  const src = pickNext()
   const image = new Image()
-  pendingSrc = next
-  preloader = image
-  image.onload = () => {
-    if (pendingSrc !== next) return
-    portrait.value = next
-    pendingSrc = null
-    preloader = null
-  }
+  const entry = { src, image }
+  nextEntry = entry
   image.onerror = () => {
-    if (pendingSrc === next) pendingSrc = null
+    if (nextEntry === entry) nextEntry = null
   }
-  image.src = withBase(next)
+  image.src = withBase(src)
+}
+
+function advance() {
+  if (document.hidden || !canRotate()) return
+  if (!nextEntry) prepareNext()
+  if (!nextEntry) return
+  const next = nextEntry
+  nextEntry = null
+  portrait.value = next.src
+  prepareNext()
 }
 
 function stopTimer() {
@@ -81,13 +90,13 @@ function getSwitchInterval(count) {
   if (count === 2) return 12000
   if (count <= 5) return 10000
   if (count <= 10) return 8000
-  return 5000
+  return 4000
 }
 
 function startTimer() {
   stopTimer()
-  if (isEasterEgg || props.images.length < 2) return
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!canRotate()) return
+  prepareNext()
   timer = window.setInterval(advance, getSwitchInterval(props.images.length))
 }
 
@@ -108,11 +117,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stopTimer()
   document.removeEventListener('visibilitychange', onVisibilityChange)
-  if (preloader) {
-    preloader.onload = null
-    preloader.onerror = null
-  }
-  pendingSrc = null
+  if (nextEntry) nextEntry.image.onerror = null
+  nextEntry = null
 })
 </script>
 

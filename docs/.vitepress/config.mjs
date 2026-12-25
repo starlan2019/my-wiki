@@ -22,19 +22,11 @@ export default defineConfig({
       { text: '剧情纪事', link: '/story/', activeMatch: '^/story/', desc: '六章剧情与故事时间线' },
       { text: '通讯名录', link: '/characters/', desc: 'Miko 与其他登场人物' },
       { text: '次元编年', link: '/history/', desc: '游戏运营与玩家社区沿革' },
-      { text: '重制企划', link: '/remakes/', desc: '玩家重制版本与项目链接' },
-      { text: '社区衍生', link: '/community/', desc: '玩家社群与同人作品档案' },
-      { text: 'IP衍生', link: '/ip/', desc: '官方衍生作品与跨媒介企划' },
+      { text: '衍生作品', link: '/derivatives/', desc: '重制企划、社区与官方衍生作品' },
     ],
     sidebar: {
       '/story/extra-1/': extraSidebar,
       '/story/extra-2/': extraSidebar,
-      '/community/': [
-        { text: '社区衍生', link: '/community/' },
-      ],
-      '/ip/': [
-        { text: 'IP衍生', link: '/ip/' },
-      ],
       '/story/': [
         {
           text: '第一季 · 馆系列',

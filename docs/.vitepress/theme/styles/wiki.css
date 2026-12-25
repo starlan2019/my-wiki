@@ -18,6 +18,7 @@ html:root {
   --vp-local-nav-bg-color: var(--color-canvas);
   --vp-nav-height: 64px;
   background: var(--color-canvas);
+  scrollbar-gutter: stable;
 }
 
 body {

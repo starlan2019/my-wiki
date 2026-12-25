@@ -1,6 +1,7 @@
----
-title: 重制企划
-aside: false
----
+<script setup>
+import { onMounted } from 'vue'
 
-# 重制企划
+onMounted(() => window.location.replace('/derivatives/?tab=remakes'))
+</script>
+
+正在前往[衍生作品](/derivatives/?tab=remakes)…
