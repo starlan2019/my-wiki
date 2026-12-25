@@ -1,8 +1,7 @@
----
-title: 社区衍生
-aside: false
----
+<script setup>
+import { onMounted } from 'vue'
 
-# 社区衍生
+onMounted(() => window.location.replace('/derivatives/?tab=community'))
+</script>
 
-本栏目内容暂未收录。
+正在前往[衍生作品](/derivatives/?tab=community)…

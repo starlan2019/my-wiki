@@ -1,8 +1,7 @@
----
-title: IP衍生
-aside: false
----
+<script setup>
+import { onMounted } from 'vue'
 
-# IP衍生
+onMounted(() => window.location.replace('/derivatives/?tab=ip'))
+</script>
 
-本栏目内容暂未收录。
+正在前往[衍生作品](/derivatives/?tab=ip)…

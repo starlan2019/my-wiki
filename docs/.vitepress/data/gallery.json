@@ -433,5 +433,101 @@
         "thumbHeight": 480
       }
     ]
+  },
+  {
+    "id": "W1",
+    "title": "微博",
+    "items": [
+      {
+        "code": "W1-01",
+        "thumb": "/assets/gallery/thumbs/W1-01.webp",
+        "full": "/assets/gallery/full/W1-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-02",
+        "thumb": "/assets/gallery/thumbs/W1-02.webp",
+        "full": "/assets/gallery/full/W1-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-03",
+        "thumb": "/assets/gallery/thumbs/W1-03.webp",
+        "full": "/assets/gallery/full/W1-03.webp",
+        "width": 1500,
+        "height": 2000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-04",
+        "thumb": "/assets/gallery/thumbs/W1-04.webp",
+        "full": "/assets/gallery/full/W1-04.jpg",
+        "width": 864,
+        "height": 1152,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-05",
+        "thumb": "/assets/gallery/thumbs/W1-05.webp",
+        "full": "/assets/gallery/full/W1-05.webp",
+        "width": 1500,
+        "height": 2000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-06",
+        "thumb": "/assets/gallery/thumbs/W1-06.webp",
+        "full": "/assets/gallery/full/W1-06.webp",
+        "width": 3000,
+        "height": 4000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-07",
+        "thumb": "/assets/gallery/thumbs/W1-07.webp",
+        "full": "/assets/gallery/full/W1-07.jpg",
+        "width": 864,
+        "height": 1152,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-08",
+        "thumb": "/assets/gallery/thumbs/W1-08.webp",
+        "full": "/assets/gallery/full/W1-08.webp",
+        "width": 3000,
+        "height": 4000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-09",
+        "thumb": "/assets/gallery/thumbs/W1-09.webp",
+        "full": "/assets/gallery/full/W1-09.webp",
+        "width": 3000,
+        "height": 4000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      },
+      {
+        "code": "W1-10",
+        "thumb": "/assets/gallery/thumbs/W1-10.webp",
+        "full": "/assets/gallery/full/W1-10.webp",
+        "width": 1500,
+        "height": 2000,
+        "thumbWidth": 360,
+        "thumbHeight": 480
+      }
+    ]
   }
 ]
