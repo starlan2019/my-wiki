@@ -6,6 +6,7 @@ const tabs = [
   { id: 'extra', label: '番外' },
   { id: 'guide', label: '图鉴与词典' },
   { id: 'theory', label: '游戏理论' },
+  { id: 'music', label: '音乐' },
 ]
 const active = ref('main')
 
