@@ -59,6 +59,17 @@ const { theme } = useData()
         </a>
       </nav>
     </main>
-    <footer class="home-footer">原作归属广州睿果信息科技</footer>
+    <footer class="home-footer">
+      <img
+        class="home-logo"
+        :src="withBase('/assets/brand/logo.webp')"
+        alt="异次元通讯 Logo"
+        width="1600"
+        height="452"
+        loading="lazy"
+        decoding="async"
+      >
+      <p class="home-credit">原作归属广州睿果信息科技</p>
+    </footer>
   </div>
 </template>
