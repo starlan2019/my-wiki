@@ -15,6 +15,7 @@ import GuideTabs from '../.vitepress/theme/components/GuideTabs.vue'
 import DictionaryPanel from '../.vitepress/theme/components/DictionaryPanel.vue'
 import GalleryPanel from '../.vitepress/theme/components/GalleryPanel.vue'
 import TheoryPanel from '../.vitepress/theme/components/TheoryPanel.vue'
+import MusicPanel from '../.vitepress/theme/components/MusicPanel.vue'
 
 const extraChapters = [
   {
@@ -47,6 +48,9 @@ const extraChapters = [
   </template>
   <template #theory>
     <TheoryPanel />
+  </template>
+  <template #music>
+    <MusicPanel />
   </template>
 </StoryTabs>
 
