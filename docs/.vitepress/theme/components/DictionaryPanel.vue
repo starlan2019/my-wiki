@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
+import { withBase } from 'vitepress'
 import { dictionaryEntries } from '../../data/dictionary.js'
 import { useDetailBack } from '../detailBack.js'
 
@@ -18,6 +19,11 @@ const activeGroup = computed(() => chapterGroups[activeChapterIndex.value])
 const activeEntries = computed(() => activeGroup.value.entries)
 const currentIndex = ref(-1)
 const selected = computed(() => currentIndex.value >= 0 ? entries[currentIndex.value] : null)
+const selectedResearch = computed(() => {
+  const research = selected.value?.research
+  if (!research) return null
+  return { images: [], ...(typeof research === 'string' ? { text: research } : research) }
+})
 const previousEntry = computed(() => currentIndex.value > 0 ? entries[currentIndex.value - 1] : null)
 const nextEntry = computed(() => currentIndex.value >= 0 && currentIndex.value < entries.length - 1
   ? entries[currentIndex.value + 1]
@@ -133,6 +139,21 @@ useDetailBack(() => selected.value !== null, closeEntry)
         <h2 :id="`dictionary-title-${selected.id}`" class="detail-name" tabindex="-1">{{ selected.name }}</h2>
       </header>
       <p class="entry-content">{{ selected.content }}</p>
+      <section v-if="selectedResearch" class="entry-research" :aria-labelledby="`dictionary-research-${selected.id}`">
+        <h3 :id="`dictionary-research-${selected.id}`" class="research-title">考据</h3>
+        <p v-if="selectedResearch.text" class="research-content">{{ selectedResearch.text }}</p>
+        <figure v-for="image in selectedResearch.images" :key="image.src" class="research-figure">
+          <img
+            :src="withBase(image.src)"
+            :alt="image.alt"
+            :width="image.width"
+            :height="image.height"
+            loading="lazy"
+            decoding="async"
+          >
+          <figcaption v-if="image.caption">{{ image.caption }}</figcaption>
+        </figure>
+      </section>
       <nav class="entry-nav" aria-label="词条翻页">
         <button
           type="button"
@@ -294,6 +315,48 @@ useDetailBack(() => selected.value !== null, closeEntry)
   line-height: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.entry-research {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+}
+
+.research-title {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  color: var(--color-link);
+  font: 700 20px/1.5 var(--font-display);
+}
+
+.research-content {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.research-figure {
+  margin: 24px 0 0;
+}
+
+.research-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+}
+
+.research-figure figcaption {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 24px;
 }
 
 .entry-nav {
