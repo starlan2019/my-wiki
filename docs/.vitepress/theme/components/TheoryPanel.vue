@@ -5,9 +5,9 @@ import { useDetailBack } from '../detailBack.js'
 const items = [
   {
     id: 'miko-residence',
-    title: '关于 Miko 的住址',
+    title: '关于Miko的住址',
     paragraphs: [
-      '几乎可以肯定 Miko 住在日本，但是原作中原工作室又加入了大量中国特有的东西，但是日本的权重还是比较大。',
+      '几乎可以肯定Miko住在日本，但是原作中原工作室又加入了大量中国特有的东西，但是日本的权重还是比较大。',
       '仅凭第一章推测的话，大概率是住在要町（Kanamechō）',
     ],
     facts: [
