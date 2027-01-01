@@ -134,7 +134,11 @@ onBeforeUnmount(() => {
       @keydown.left.prevent="stepViewer(-1)"
       @keydown.right.prevent="stepViewer(1)"
     >
-      <div v-if="currentImage" class="viewer-panel">
+      <div
+        v-if="currentImage"
+        class="viewer-panel"
+        :class="{ 'viewer-panel--note': currentImage.note }"
+      >
         <div class="viewer-top">
           <p id="gallery-viewer-caption" class="viewer-caption" aria-live="polite">
             <strong>{{ activeGroup.title }}</strong> · {{ currentImage.code }}
@@ -151,6 +155,9 @@ onBeforeUnmount(() => {
             decoding="async"
           >
         </div>
+        <p v-if="currentImage.note" class="viewer-note" role="note" aria-live="polite">
+          {{ currentImage.note }}
+        </p>
         <div class="viewer-nav">
           <button type="button" class="viewer-control" :disabled="!previousImage" @click="stepViewer(-1)">← 上一张</button>
           <button type="button" class="viewer-control" :disabled="!nextImage" @click="stepViewer(1)">下一张 →</button>
@@ -348,6 +355,20 @@ onBeforeUnmount(() => {
   object-fit: contain;
 }
 
+.viewer-panel--note .viewer-stage img {
+  max-height: calc(100dvh - 256px);
+}
+
+.viewer-note {
+  flex: none;
+  margin: 0;
+  padding: 8px 24px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 24px;
+}
+
 .viewer-nav {
   display: flex;
   justify-content: space-between;
@@ -373,6 +394,14 @@ onBeforeUnmount(() => {
 
   .viewer-stage img {
     max-height: calc(100dvh - 190px);
+  }
+
+  .viewer-panel--note .viewer-stage img {
+    max-height: calc(100dvh - 238px);
+  }
+
+  .viewer-note {
+    padding-inline: 16px;
   }
 }
 </style>
