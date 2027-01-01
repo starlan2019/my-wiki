@@ -1,12 +1,14 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, watch, computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import HomeScreen from './components/HomeScreen.vue'
+import CommentSection from './components/CommentSection.vue'
 import { activeDetailBack } from './detailBack.js'
 
 const { Layout } = DefaultTheme
 const { frontmatter, page } = useData()
+const route = useRoute()
 
 const parentHref = computed(() => {
   const relative = page.value.relativePath.replace(/\\/g, '/').replace(/\.md$/, '').replace(/(^|\/)index$/, '')
@@ -74,6 +76,9 @@ onBeforeUnmount(() => {
         </svg>
         {{ backLabel }}
       </span>
+    </template>
+    <template #doc-after>
+      <CommentSection v-if="frontmatter.comments" :page-path="route.path" />
     </template>
   </Layout>
 </template>

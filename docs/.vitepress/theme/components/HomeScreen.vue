@@ -1,7 +1,14 @@
 <script setup>
+import { ref } from 'vue'
 import { useData, withBase } from 'vitepress'
+import CommentProfileDialog from './CommentProfileDialog.vue'
 
 const { theme } = useData()
+const profileDialog = ref(null)
+
+function openProfile() {
+  profileDialog.value?.open()
+}
 </script>
 
 <template>
@@ -9,21 +16,36 @@ const { theme } = useData()
     <a class="home-skip" href="#home-menu">跳到目录</a>
     <main>
       <header class="home-brand">
-        <h1>异次元通讯 <em>Wiki</em></h1>
-        <p>非官方游戏资料站</p>
-        <svg class="home-mark" viewBox="0 0 128 96" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <g transform="rotate(8 83 35)">
-            <path d="M56 16h53q8 0 8 8v25q0 8-8 8h-3v11L91 57H56q-8 0-8-8V24q0-8 8-8Z" />
-            <path d="M65 31h35M65 41h23" />
-          </g>
-          <g transform="rotate(-7 43 60)">
-            <path fill="var(--color-canvas)" d="M19 36h49q9 0 9 9v23q0 9-9 9H38L22 89V77h-3q-9 0-9-9V45q0-9 9-9Z" />
-            <path stroke-width="5" d="M31 56h.1M43 56h.1M55 56h.1" />
-          </g>
-          <path d="m13 21 8 6m3-16 5 10m10-15-1 11" />
-        </svg>
+        <div class="home-brand-copy">
+          <h1>异次元通讯 <em>Wiki</em></h1>
+          <p>非官方游戏资料站</p>
+        </div>
+        <div class="home-brand-tools">
+          <button
+            type="button"
+            class="comment-profile-trigger"
+            aria-haspopup="dialog"
+            aria-controls="comment-profile-dialog"
+            title="设置评论时使用的昵称、邮箱和网址"
+            @click="openProfile"
+          >评论资料</button>
+          <svg class="home-mark" viewBox="0 0 128 96" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g transform="rotate(8 83 35)">
+              <path d="M56 16h53q8 0 8 8v25q0 8-8 8h-3v11L91 57H56q-8 0-8-8V24q0-8 8-8Z" />
+              <path d="M65 31h35M65 41h23" />
+            </g>
+            <g transform="rotate(-7 43 60)">
+              <path fill="var(--color-canvas)" d="M19 36h49q9 0 9 9v23q0 9-9 9H38L22 89V77h-3q-9 0-9-9V45q0-9 9-9Z" />
+              <path stroke-width="5" d="M31 56h.1M43 56h.1M55 56h.1" />
+            </g>
+            <path d="m13 21 8 6m3-16 5 10m10-15-1 11" />
+          </svg>
+        </div>
       </header>
+
+      <CommentProfileDialog ref="profileDialog" />
+
       <section class="home-notice" aria-labelledby="notice-title" tabindex="0">
         <h2 id="notice-title">【异次元通讯 Wiki 项目简介】</h2>
         <div class="notice-body">

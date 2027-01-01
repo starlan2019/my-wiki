@@ -1,5 +1,6 @@
 ---
 title: 生态拓荒与未竟之途：睿果科技的“互动阅读”野望
+comments: true
 outline: [2, 3]
 prev: false
 next: false
