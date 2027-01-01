@@ -99,7 +99,7 @@ useDetailBack(() => selected.value !== null, closeEntry)
           role="tab"
           aria-controls="dictionary-list-panel"
           :aria-selected="activeGroup.title === group.title"
-          :aria-label="`${group.title}，${group.entries.length} 条`"
+          :aria-label="`${group.title}，${group.entries.length}条`"
           :tabindex="activeGroup.title === group.title ? 0 : -1"
           @click="selectChapter(group.title)"
         >
@@ -107,7 +107,7 @@ useDetailBack(() => selected.value !== null, closeEntry)
           <span class="dictionary-chapter-count" aria-hidden="true">{{ group.entries.length }}</span>
         </button>
       </div>
-      <p class="dictionary-count">共 {{ entries.length }} 条</p>
+      <p class="dictionary-count">共{{ entries.length }}条</p>
       <div
         id="dictionary-list-panel"
         :key="activeGroup.title"

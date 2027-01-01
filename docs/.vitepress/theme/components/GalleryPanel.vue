@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
       >{{ group.title }}</button>
     </div>
     <p class="gallery-meta">
-      <span>共 {{ activeGroup.items.length }} 张</span>
+      <span>共{{ activeGroup.items.length }}张</span>
       <span>点击缩略图查看原图</span>
     </p>
     <div
@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
         :key="item.code"
         type="button"
         class="gallery-thumb"
-        :aria-label="`${activeGroup.title} ${item.code}，查看原图`"
+        :aria-label="`${activeGroup.title}${item.code}，查看原图`"
         @click="openViewer(index)"
       >
         <span class="thumb-frame">
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
             :src="withBase(item.thumb)"
             :width="item.thumbWidth"
             :height="item.thumbHeight"
-            :alt="`${activeGroup.title}图鉴 ${item.code}`"
+            :alt="`${activeGroup.title}图鉴${item.code}`"
             loading="lazy"
             decoding="async"
           >
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
             :src="withBase(currentImage.full)"
             :width="currentImage.width"
             :height="currentImage.height"
-            :alt="`${activeGroup.title}图鉴 ${currentImage.code} 原图`"
+            :alt="`${activeGroup.title}图鉴${currentImage.code}原图`"
             decoding="async"
           >
         </div>
