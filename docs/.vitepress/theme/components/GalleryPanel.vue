@@ -129,6 +129,7 @@ onBeforeUnmount(() => {
       ref="viewer"
       class="gallery-viewer"
       aria-labelledby="gallery-viewer-caption"
+      :aria-describedby="currentImage?.note ? 'gallery-viewer-note' : undefined"
       @close="onViewerClosed"
       @click="onViewerClick"
       @keydown.left.prevent="stepViewer(-1)"
@@ -136,10 +137,13 @@ onBeforeUnmount(() => {
     >
       <div v-if="currentImage" class="viewer-panel">
         <div class="viewer-top">
-          <p id="gallery-viewer-caption" class="viewer-caption" aria-live="polite">
-            <strong>{{ activeGroup.title }}</strong> · {{ currentImage.code }}
-            <span>（{{ viewIndex + 1 }} / {{ activeGroup.items.length }}）</span>
-          </p>
+          <div class="viewer-heading">
+            <p id="gallery-viewer-caption" class="viewer-caption" aria-live="polite">
+              <strong>{{ activeGroup.title }}</strong> · {{ currentImage.code }}
+              <span>（{{ viewIndex + 1 }} / {{ activeGroup.items.length }}）</span>
+            </p>
+            <p v-if="currentImage.note" id="gallery-viewer-note" class="viewer-note">{{ currentImage.note }}</p>
+          </div>
           <button type="button" class="viewer-control viewer-close" @click="closeViewer">关闭</button>
         </div>
         <div class="viewer-stage">
@@ -296,6 +300,21 @@ onBeforeUnmount(() => {
   margin: 0;
   color: var(--color-muted);
   font-size: 14px;
+  line-height: 24px;
+}
+
+.viewer-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.viewer-note {
+  margin: 0;
+  color: var(--color-link);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 24px;
 }
 
