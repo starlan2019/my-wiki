@@ -340,16 +340,6 @@
         "thumbHeight": 480
       },
       {
-        "code": "S6-05-2",
-        "thumb": "/assets/gallery/thumbs/S6-05-2.webp",
-        "full": "/assets/gallery/full/S6-05-2.jpg",
-        "width": 1080,
-        "height": 1920,
-        "thumbWidth": 270,
-        "thumbHeight": 480,
-        "note": "疑似错版"
-      },
-      {
         "code": "S6-06",
         "thumb": "/assets/gallery/thumbs/S6-06.webp",
         "full": "/assets/gallery/full/S6-06.jpg",
