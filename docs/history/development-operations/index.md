@@ -1,5 +1,6 @@
 ---
 title: 开发运营史：异次元通讯的前世今生
+comments: true
 outline: [2, 3]
 prev: false
 next: false

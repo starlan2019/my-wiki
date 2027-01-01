@@ -1,4 +1,5 @@
 ---
+comments: true
 outline: [2, 3]
 ---
 
