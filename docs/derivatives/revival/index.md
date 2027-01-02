@@ -6,7 +6,23 @@ prev: false
 next: false
 ---
 
+<script setup>
+import ScreenshotCarousel from '../../.vitepress/theme/components/ScreenshotCarousel.vue'
+import { revivalScreenshots } from '../../.vitepress/theme/revivalScreenshots.js'
+</script>
+
 # 异次元通讯：次元复苏
+
+<div class="revival-brand" role="group" aria-label="次元复苏版本图标与次元复苏工作室LOGO">
+  <figure class="revival-brand-icon">
+    <img src="/assets/derivatives/revival/icon.webp" width="216" height="216" alt="《异次元通讯：次元复苏》版本图标" decoding="async">
+    <figcaption>次元复苏版本图标</figcaption>
+  </figure>
+  <figure class="revival-brand-studio">
+    <img src="/assets/derivatives/revival/studio-logo.webp" width="255" height="56" alt="次元复苏工作室LOGO" decoding="async">
+    <figcaption>次元复苏工作室LOGO</figcaption>
+  </figure>
+</div>
 
 《异次元通讯：次元复苏》，又称秋月版、次元复苏版，由原作玩家秋月发起制作，于2020年启动重制工作，2023年8月7日在TapTap平台上架。
 
@@ -28,6 +44,10 @@ next: false
 | 主线剧情 | 原作第一至第六章 |
 | 新增剧情 | 番外三 |
 | 原作后续 | 未收录 |
+
+## 游戏截图
+
+<ScreenshotCarousel :items="revivalScreenshots" />
 
 ## 企划负责人
 
@@ -217,3 +237,68 @@ next: false
 2. 《异次元通讯－次元复苏》游戏内文本。
 3. 《异次元通讯－次元复苏》番外三开篇制作人员说明。
 4. 原版《异次元通讯》游戏流程录像及留存资料（具体来源待补充）。
+
+<style scoped>
+.revival-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin: 24px 0 32px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-container);
+  background: var(--color-surface);
+}
+
+.revival-brand figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.revival-brand figcaption {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.revival-brand-icon img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-container);
+  background: var(--color-canvas);
+  object-fit: cover;
+}
+
+.revival-brand-studio {
+  flex: 1 1 200px;
+}
+
+.revival-brand-studio img {
+  display: block;
+  width: 255px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .revival-brand {
+    gap: 16px 20px;
+    padding: 16px 20px;
+  }
+
+  .revival-brand-icon img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .revival-brand-studio img {
+    width: 200px;
+  }
+}
+</style>
