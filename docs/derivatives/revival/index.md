@@ -1,5 +1,6 @@
 ---
 title: 异次元通讯：次元复苏
+parent: /derivatives/?tab=remakes
 comments: true
 outline: [2, 3]
 prev: false
