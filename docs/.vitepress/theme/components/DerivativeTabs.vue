@@ -2,12 +2,12 @@
 import { onMounted, ref } from 'vue'
 
 const tabs = [
+  { id: 'original', label: '原版作品', description: '《异次元通讯》官方作品' },
   { id: 'remakes', label: '重制企划', description: '《异次元通讯》的游戏重置和重制作品' },
-  { id: 'community', label: '社区衍生', description: '《异次元通讯》的其他体裁的作品' },
   { id: 'ip', label: 'IP衍生', description: '《异次元通讯》的IP衍生和延伸作品' },
   { id: 'related', label: 'IP相关', description: '和《异次元通讯》相关的作品' },
 ]
-const active = ref('remakes')
+const active = ref(tabs[0].id)
 let queryLoaded = false
 
 function selectTab(id, syncUrl = true) {
@@ -38,7 +38,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="derivative-tabs" role="tablist" aria-label="衍生作品分类" @keydown="moveFocus">
+  <div class="derivative-tabs" role="tablist" aria-label="相关作品分类" @keydown="moveFocus">
     <button
       v-for="tab in tabs"
       :id="`derivative-tab-${tab.id}`"
