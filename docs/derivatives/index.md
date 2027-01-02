@@ -13,8 +13,8 @@ import DerivativeEntries from '../.vitepress/theme/components/DerivativeEntries.
 
 const remakeEntries = {
   works: [
-    { id: 'revival', title: '异次元通讯：次元复苏', link: '/derivatives/revival/' },
-    { id: 're', title: '异次元通讯RE', link: '/derivatives/re/' },
+    { id: 'revival', title: '异次元通讯：次元复苏', link: '/derivatives/revival/', tag: '重置版' },
+    { id: 're', title: '异次元通讯RE', link: '/derivatives/re/', tag: '重制版' },
   ],
   authors: [
     { id: 'qiuyue-revival', title: '秋月和次元复苏', link: '/derivatives/revival/' },
