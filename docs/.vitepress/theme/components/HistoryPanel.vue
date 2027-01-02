@@ -3,7 +3,7 @@ import { withBase } from 'vitepress'
 
 const items = [
   { id: 'development-operations', title: '开发运营史：异次元通讯的前世今生', link: '/history/development-operations/' },
-  { id: 'ecosystem-exploration', title: '生态拓荒与未竟之途：睿果科技的“互动阅读”野望', link: '/history/ecosystem-exploration/' },
+  { id: 'ecosystem-exploration', title: '生态拓荒与未竟之途：睿果科技的“互动阅读”', link: '/history/ecosystem-exploration/' },
 ]
 </script>
 

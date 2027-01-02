@@ -11,6 +11,10 @@ const { frontmatter, page } = useData()
 const route = useRoute()
 
 const parentHref = computed(() => {
+  const configuredParent = frontmatter.value.parent
+  if (typeof configuredParent === 'string' && configuredParent.trim()) {
+    return configuredParent.trim()
+  }
   const relative = page.value.relativePath.replace(/\\/g, '/').replace(/\.md$/, '').replace(/(^|\/)index$/, '')
   const segments = relative.split('/').filter(Boolean)
   segments.pop()
