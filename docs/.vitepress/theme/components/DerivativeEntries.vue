@@ -17,7 +17,10 @@ defineProps({
       class="derivative-entry"
       :href="withBase(item.link)"
     >
-      <span>{{ item.title }}</span>
+      <span class="derivative-entry-main">
+        <span class="derivative-entry-title">{{ item.title }}</span>
+        <span v-if="item.tag" class="derivative-entry-tag">{{ item.tag }}</span>
+      </span>
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" />
       </svg>
@@ -48,8 +51,24 @@ defineProps({
   transition: color var(--duration), border-color var(--duration);
 }
 
-.derivative-entry span {
+.derivative-entry-main {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.derivative-entry-tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--color-link) 40%, transparent);
+  border-radius: var(--radius-tag);
+  background: color-mix(in srgb, var(--color-link) 10%, transparent);
+  color: var(--color-link);
+  font: 500 12px/1.5 var(--font-body);
+  white-space: nowrap;
 }
 
 .derivative-entry svg {
