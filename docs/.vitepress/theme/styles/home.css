@@ -1,5 +1,5 @@
 .home-screen {
-  width: min(800px, 100% - 64px);
+  width: min(960px, 100% - 64px);
   margin-inline: auto;
   padding-block: 112px 48px;
 }
@@ -80,7 +80,7 @@
 
 .home-notice {
   --notice-padding: 24px;
-  max-height: clamp(200px, 30svh, 288px);
+  max-height: clamp(320px, 50svh, 520px);
   margin-bottom: 32px;
   overflow-y: auto;
   scrollbar-color: var(--color-muted) var(--color-surface);

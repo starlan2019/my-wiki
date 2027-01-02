@@ -1,27 +1,7 @@
 <script setup>
 import { nextTick, ref } from 'vue'
 import { useDetailBack } from '../detailBack.js'
-
-const items = [
-  {
-    id: 'miko-residence',
-    title: '关于Miko的住址',
-    paragraphs: [
-      '几乎可以肯定Miko住在日本，但是原作中原工作室又加入了大量中国特有的东西，但是日本的权重还是比较大。',
-      '仅凭第一章推测的话，大概率是住在要町（Kanamechō）',
-    ],
-    facts: [
-      {
-        label: '特点',
-        text: '位于池袋西侧，虽靠近商圈但街区保持住宅区特有的宁静。房屋多为低层一户建（日式独栋），街道宽敞且绿化较好，部分住宅带有小花园。',
-      },
-      {
-        label: '交通',
-        text: '东京地铁有乐町线/副都心线「要町站」直达池袋（约5分钟），步行至西武百货需10-15分钟。',
-      },
-    ],
-  },
-]
+import { theoryArticles as items } from '../theoryArticles.js'
 
 const selected = ref(null)
 const panel = ref(null)
@@ -70,9 +50,15 @@ useDetailBack(() => selected.value !== null, closeItem)
     <article v-else class="theory-detail">
       <h2 class="theory-title" tabindex="-1">{{ selected.title }}</h2>
       <p v-for="text in selected.paragraphs" :key="text">{{ text }}</p>
-      <p v-for="fact in selected.facts" :key="fact.label">
-        <strong>{{ fact.label }}：</strong>{{ fact.text }}
-      </p>
+      <section v-for="section in selected.sections" :key="section.title" class="theory-section">
+        <h3 class="theory-section-title">{{ section.title }}</h3>
+        <ol v-if="section.points" class="theory-points">
+          <li v-for="point in section.points" :key="point.label">
+            <strong>{{ point.label }}：</strong>{{ point.text }}
+          </li>
+        </ol>
+        <p v-for="text in section.paragraphs" :key="text">{{ text }}</p>
+      </section>
     </article>
   </div>
 </template>
@@ -126,6 +112,42 @@ useDetailBack(() => selected.value !== null, closeItem)
   padding: 0;
   border: 0;
   font: 700 32px/1.5 var(--font-display);
+}
+
+.theory-detail p {
+  margin: 0 0 16px;
+  line-height: 1.9;
+}
+
+.theory-section {
+  margin-top: 32px;
+}
+
+.theory-section-title {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font: 700 22px/1.5 var(--font-display);
+}
+
+.theory-points {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 24px;
+  line-height: 1.9;
+}
+
+.theory-points li {
+  padding-left: 4px;
+}
+
+.theory-points li::marker {
+  color: var(--color-muted);
+}
+
+.theory-points strong {
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

@@ -2,9 +2,10 @@
 import { onMounted, ref } from 'vue'
 
 const tabs = [
-  { id: 'remakes', label: '重制企划' },
-  { id: 'community', label: '社区衍生' },
-  { id: 'ip', label: 'IP衍生' },
+  { id: 'remakes', label: '重制企划', description: '《异次元通讯》的游戏重置和重制作品' },
+  { id: 'community', label: '社区衍生', description: '《异次元通讯》的其他体裁的作品' },
+  { id: 'ip', label: 'IP衍生', description: '《异次元通讯》的IP衍生和延伸作品' },
+  { id: 'related', label: 'IP相关', description: '和《异次元通讯》相关的作品' },
 ]
 const active = ref('remakes')
 let queryLoaded = false
@@ -60,6 +61,7 @@ onMounted(() => {
     :aria-labelledby="`derivative-tab-${tab.id}`"
     tabindex="0"
   >
+    <p class="derivative-description">{{ tab.description }}</p>
     <slot :name="tab.id" />
   </div>
 </template>
@@ -94,6 +96,13 @@ onMounted(() => {
 
 .derivative-panel {
   animation: wiki-panel-in var(--duration) ease-out;
+}
+
+.derivative-description {
+  margin: 0 0 16px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 @media (max-width: 600px) {
