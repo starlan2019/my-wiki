@@ -22,7 +22,7 @@ export default defineConfig({
       { text: '剧情纪事', link: '/story/', activeMatch: '^/story/', desc: '六章剧情与故事时间线' },
       { text: '通讯名录', link: '/characters/', desc: 'Miko与其他登场人物' },
       { text: '次元编年', link: '/history/', desc: '游戏运营与玩家社区沿革' },
-      { text: '衍生作品', link: '/derivatives/', desc: '重制企划、社区与官方衍生作品' },
+      { text: '相关作品', link: '/derivatives/', desc: '原版、重制与各类相关作品' },
     ],
     sidebar: {
       '/story/extra-1/': extraSidebar,
