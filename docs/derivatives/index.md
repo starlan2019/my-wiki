@@ -21,6 +21,16 @@ const remakeEntries = {
     { id: 'lenz', title: 'Lenz', link: '/derivatives/re/' },
   ],
 }
+
+const ipEntries = {
+  official: [
+    { id: 'official-manga', title: '《异次元通讯》官方漫画', link: '/derivatives/ip/official-manga/' },
+  ],
+}
+
+const relatedEntries = [
+  { id: 'ciyuanshe', title: '次元社', link: '/derivatives/ciyuanshe/' },
+]
 </script>
 
 <DerivativeTabs>
@@ -40,7 +50,7 @@ const remakeEntries = {
   <template #ip>
     <IpTabs>
       <template #official>
-        <p>本栏目内容暂未收录。</p>
+        <DerivativeEntries :items="ipEntries.official" />
       </template>
       <template #fanmade>
         <p>本栏目内容暂未收录。</p>
@@ -48,6 +58,6 @@ const remakeEntries = {
     </IpTabs>
   </template>
   <template #related>
-    <p>本栏目内容暂未收录。</p>
+    <DerivativeEntries :items="relatedEntries" />
   </template>
 </DerivativeTabs>
